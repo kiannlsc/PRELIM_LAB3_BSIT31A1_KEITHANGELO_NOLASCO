@@ -1,0 +1,64 @@
+﻿@{
+    var CustomerList = ViewBag.CustomerList as List<PRELIM_LAB3_BSIT31A1_KEITHANGELO_NOLASCO.Models.Customer>;
+}
+
+<style>
+    body {
+        background-color: #002366; 
+        font-family: Arial, sans-serif;
+        color: white;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #FFD700; 
+        margin-bottom: 20px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        max-width: 500px;
+        margin: 0 auto;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    li {
+        padding: 10px;
+        margin: 8px 0;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+
+    li:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+    }
+</style>
+
+<h2>Customer List</h2>
+<ul>
+    @if (CustomerList != null)
+    {
+        foreach (var customer in CustomerList)
+        {
+            if (customer is PRELIM_LAB3_BSIT31A1_KEITHANGELO_NOLASCO.Models.VipCustomer vip)
+            {
+                <li>@vip.GetDescription()</li>
+            }
+            else
+            {
+                <li>@customer.GetDescription()</li>
+            }
+        }
+    }
+    else
+    {
+        <li>No customers found.</li>
+    }
+</ul>
